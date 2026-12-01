@@ -1,0 +1,948 @@
+:root {
+  color-scheme: light;
+  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --agua: #1aa6c9;
+  --agua-clara: #7fe3f0;
+  --agua-oscura: #0b6f8f;
+  --fucsia: #e8156f;
+  --fucsia-claro: #ff7fb5;
+  --petroleo: #10414d;
+  --arena: #f3dcc0;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: radial-gradient(ellipse at 50% 0%, #8fe6f2, transparent 60%), #2bb4cf;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+body.intro-is-open,
+body.modal-open {
+  overflow: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Estructura ---------- */
+
+.invitation {
+  width: min(100%, 590px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: #2bb4cf;
+  box-shadow: 0 0 60px rgb(11 111 143 / 35%);
+  container-type: inline-size;
+  --blend: 6cqw;
+}
+
+/* Tira continua: cada pieza va completa a todo el ancho (sin recortes ni relleno)
+   y se superpone a la anterior fundiéndose con un degradé, así no se ve el corte. */
+.panel {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+.panel__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 941 / 1672;
+  container-type: inline-size;
+}
+
+.panel__stage > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.panel + .panel {
+  margin-top: calc(var(--blend) * -1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--blend));
+}
+
+/* Cuenta regresiva → Fecha: el mantel y los abanicos están justo en el cruce, así que
+   el fundido es mínimo para que no se vean transparentados. */
+.panel--date {
+  --blend: 4cqw;
+}
+
+/* Los paneles dejan pasar los toques (el fundido de uno tapa el final del otro);
+   solo los botones los reciben. */
+.panel a,
+.panel button {
+  pointer-events: auto;
+}
+
+/* ---------- Footer ---------- */
+
+.panel--footer {
+  --blend: 4cqw;
+  height: auto;
+  aspect-ratio: 2172 / 724;
+}
+
+.panel--footer > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-link {
+  position: absolute;
+  z-index: 2;
+  top: 51%;
+  width: 6.4%;
+  height: 19%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.footer-link--whatsapp { left: 39.5%; }
+.footer-link--instagram { left: 50%; }
+.footer-link--website { left: 60.5%; }
+
+.footer-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Invitados ---------- */
+
+.guest-name,
+.guest-places {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 2px rgb(8 70 100 / 45%), 0 6px 18px rgb(8 70 100 / 40%);
+}
+
+/* Entre "Esta invitación es para" y "Hemos reservado". */
+.guest-name {
+  top: 33%;
+  left: 6%;
+  display: grid;
+  width: 88%;
+  height: 20%;
+  place-items: center;
+  font-family: "Great Vibes", cursive;
+  font-size: 13cqw;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Entre "Hemos reservado" y "lugares para vos". */
+.guest-places {
+  top: 58.3%;
+  left: 35%;
+  display: grid;
+  width: 30%;
+  height: 7%;
+  place-items: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 13cqw;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.guest-name:empty,
+.guest-places:empty {
+  display: none;
+}
+
+/* ---------- Cuenta regresiva ---------- */
+
+/* Los números van sobre las etiquetas DÍAS / HORAS / MINUTOS / SEGUNDOS de la pieza. */
+.countdown {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.countdown__unit {
+  position: absolute;
+  top: 36.6%;
+  left: var(--cx);
+  transform: translateX(-50%);
+}
+
+.countdown__value {
+  display: block;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 10cqw;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-shadow: 0 2px 2px rgb(8 70 100 / 40%), 0 8px 20px rgb(8 70 100 / 35%);
+}
+
+.countdown__value.is-tick {
+  animation: drop 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes drop {
+  0% { transform: translateY(-14%) scale(1.06); opacity: 0.4; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---------- Botones de las piezas (coordenadas de la pieza 941 × 1672) ---------- */
+
+.hotspot {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Reflejo que cruza el botón cada tanto, como luz sobre el agua. */
+.hotspot::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 55%) 50%, transparent 65%);
+  content: "";
+  transform: translateX(-120%);
+  animation: shine 4.5s 1s ease-in-out infinite;
+}
+
+.hotspot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  transition: background-color 180ms ease;
+}
+
+.hotspot:hover::after {
+  background: rgb(255 255 255 / 14%);
+}
+
+.hotspot:active {
+  transform: scale(0.97);
+}
+
+.hotspot:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes shine {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+
+.hotspot--map { top: 57.7%; left: 24.9%; width: 57.8%; height: 7.6%; transform: rotate(-2.2deg); }
+.hotspot--map:active { transform: rotate(-2.2deg) scale(0.97); }
+.hotspot--bloomkeep { top: 85.8%; left: 22.3%; width: 55.3%; height: 5.7%; }
+.hotspot--music { top: 82.2%; left: 4.9%; width: 54.6%; height: 5.1%; }
+.hotspot--gifts { top: 62.1%; left: 5.9%; width: 42.1%; height: 5.6%; }
+.hotspot--confirmation { top: 68.5%; left: 19.8%; width: 62.5%; height: 6%; transform: rotate(-0.6deg); }
+
+.hotspot[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.hotspot[aria-disabled="true"]::before {
+  animation: none;
+}
+
+/* ---------- Efectos ---------- */
+
+.fx-wrap {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Luz que ondula sobre el agua: dos capas de reflejos moviéndose en sentidos opuestos. */
+.fx-water {
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.fx-water::before,
+.fx-water::after {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 18% 9% at 20% 30%, #fff, transparent 70%),
+    radial-gradient(ellipse 14% 7% at 70% 20%, #fff, transparent 70%),
+    radial-gradient(ellipse 20% 8% at 55% 60%, #fff, transparent 70%),
+    radial-gradient(ellipse 12% 6% at 15% 80%, #fff, transparent 70%),
+    radial-gradient(ellipse 16% 8% at 85% 75%, #fff, transparent 70%);
+  content: "";
+  animation: water-drift 9s ease-in-out infinite alternate;
+}
+
+.fx-water::after {
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+  transform: scale(1.3) rotate(15deg);
+}
+
+.fx-water--top { -webkit-mask-image: linear-gradient(#000 55%, transparent 70%); mask-image: linear-gradient(#000 55%, transparent 70%); }
+.fx-water--bottom { -webkit-mask-image: linear-gradient(transparent 25%, #000 35%); mask-image: linear-gradient(transparent 25%, #000 35%); }
+
+@keyframes water-drift {
+  from { translate: -4% -2%; }
+  to { translate: 4% 3%; }
+}
+
+/* Destellos de sol sobre el agua. */
+.fx-glints i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 7cqw;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(transparent 46%, #fff 50%, transparent 54%),
+    linear-gradient(90deg, transparent 46%, #fff 50%, transparent 54%),
+    radial-gradient(circle, #fff 0 8%, rgb(255 255 255 / 0%) 45%);
+  filter: drop-shadow(0 0 4px #fff);
+  opacity: 0;
+  animation: glint 3.2s var(--d) ease-in-out infinite;
+}
+
+.fx-glints--pink i {
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px var(--fucsia-claro));
+}
+
+@keyframes glint {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  80% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* Burbujitas en la limonada. */
+.fx-fizz i {
+  position: absolute;
+  top: 74%;
+  left: var(--x);
+  width: 1.1cqw;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: fizz 3.2s var(--d) ease-in infinite;
+}
+
+@keyframes fizz {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-9cqw); }
+}
+
+/* Pin de "Cómo llegar": ondas que salen del ícono. */
+.fx-pin {
+  position: absolute;
+  z-index: 1;
+  top: 35.9%;
+  left: 50.7%;
+  width: 0;
+  height: 0;
+}
+
+.fx-pin i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14cqw;
+  height: 5cqw;
+  border: 2px solid var(--fucsia);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: pin-wave 2.4s ease-out infinite;
+}
+
+.fx-pin i + i {
+  animation-delay: 1.2s;
+}
+
+@keyframes pin-wave {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+}
+
+/* Flash de la cámara instantánea de BloomKeep. */
+.fx-flash {
+  position: absolute;
+  z-index: 1;
+  top: 36.5%;
+  left: 66.6%;
+  width: 22cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 12%, rgb(255 255 255 / 70%) 25%, transparent 65%);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: flash 5s 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flash {
+  0%, 88%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  90% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* Notas que flotan desde los auriculares. */
+.fx-notes i {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  color: var(--fucsia);
+  font: 700 7cqw/1 Georgia, serif;
+  font-style: normal;
+  text-shadow: 0 0 6px #fff, 0 2px 4px rgb(232 21 111 / 30%);
+  opacity: 0;
+  animation: note 4.4s var(--d) ease-out infinite;
+}
+
+@keyframes note {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-10deg) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6cqw, -22cqw) rotate(18deg) scale(1.1); }
+}
+
+/* Indicador de deslizar en la portada. */
+.scroll-hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 4%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 1.2cqw;
+  color: #fff;
+  font-size: 2.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-shadow: 0 1px 4px rgb(8 70 100 / 60%);
+  transform: translateX(-50%);
+  animation: hint 2s ease-in-out infinite;
+}
+
+.scroll-hint span {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+}
+
+@keyframes hint {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.85; }
+  50% { transform: translate(-50%, 1.5cqw); opacity: 1; }
+}
+
+/* Onda que aparece donde se toca el agua. */
+.ripple {
+  position: absolute;
+  z-index: 4;
+  width: 30cqw;
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgb(255 255 255 / 50%), inset 0 0 12px rgb(255 255 255 / 40%);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 1.1s ease-out forwards;
+}
+
+.ripple--late {
+  animation-delay: 0.18s;
+  opacity: 0;
+}
+
+@keyframes ripple {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Burbujas que suben (intro y al tocar). */
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  left: var(--x);
+  width: var(--s);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / 95%) 0 12%, rgb(255 255 255 / 15%) 35%, rgb(255 255 255 / 5%) 60%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 60%);
+  animation: bubble-up var(--t) var(--d) ease-in infinite;
+  pointer-events: none;
+}
+
+@keyframes bubble-up {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translate(14px, -55vh); }
+  100% { transform: translate(-10px, -115vh); opacity: 0.2; }
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: #1aa6c9;
+  color: #fff;
+  text-align: center;
+  transition: opacity 1.1s ease, visibility 0s 1.1s;
+}
+
+.intro[hidden] {
+  display: none;
+}
+
+.intro__bg {
+  position: absolute;
+  inset: -4%;
+  background: url("assets/intro-tela.jpg") center / cover no-repeat;
+  animation: intro-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes intro-drift {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.06) translate(-1%, 1%); }
+}
+
+/* Viñeta suave para que el nombre se lea mejor. */
+.intro::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgb(8 80 110 / 0%) 30%, rgb(8 80 110 / 32%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.intro__shimmer {
+  z-index: 1;
+}
+
+.intro__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin-bottom: 14vh;
+  padding: 24px;
+}
+
+.intro__name {
+  margin: 0 0 6vh;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(6rem, 34vw, 10rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 3px 3px rgb(8 70 100 / 35%), 0 14px 34px rgb(8 70 100 / 45%);
+  animation: intro-rise 1.6s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.intro__play {
+  position: relative;
+  display: grid;
+  width: 76px;
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  border: 1.5px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 16%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgb(8 70 100 / 30%);
+  color: #fff;
+  cursor: pointer;
+  animation: intro-rise 1.6s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+/* Aro que late alrededor del play, como una onda en el agua. */
+.intro__play::before,
+.intro__play::after {
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  content: "";
+  animation: intro-ring 2.6s 1.8s ease-out infinite;
+}
+
+.intro__play::after {
+  animation-delay: 3.1s;
+}
+
+@keyframes intro-ring {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.intro__play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+.intro__play:hover {
+  background: rgb(255 255 255 / 26%);
+}
+
+.intro__play:active {
+  transform: scale(0.94);
+}
+
+.intro__play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.intro__hint {
+  margin: 18px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgb(8 70 100 / 50%);
+  animation: intro-rise 1.6s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Salida: onda desde el botón y fundido hacia la portada. */
+.intro .ripple {
+  z-index: 3;
+  width: 160vmax;
+  border-width: 3px;
+  animation-duration: 1.3s;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro.is-leaving .intro__content {
+  transition: transform 1.1s ease, filter 1.1s ease;
+  transform: scale(1.08);
+  filter: blur(3px);
+}
+
+/* ---------- Música ---------- */
+
+.audio-toggle {
+  position: fixed;
+  z-index: 850;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 54px;
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff4f97, var(--fucsia));
+  box-shadow: 0 6px 18px rgb(120 10 60 / 35%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.audio-toggle[hidden] {
+  display: none;
+}
+
+.audio-toggle__note {
+  font: 700 1.6rem/1 Georgia, serif;
+}
+
+.audio-toggle:not(.is-playing) .audio-toggle__note {
+  opacity: 0.65;
+}
+
+.audio-toggle:not(.is-playing)::after {
+  position: absolute;
+  width: 60%;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.audio-toggle.is-playing {
+  animation: spin-ring 4s linear infinite;
+}
+
+.audio-toggle.is-playing .audio-toggle__note {
+  animation: spin-ring 4s linear infinite reverse;
+}
+
+@keyframes spin-ring {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Modal de regalos ---------- */
+
+.gift-modal {
+  width: min(92vw, 400px);
+  padding: 34px 24px 26px;
+  border: 0;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fff, #fff3f8);
+  box-shadow: 0 24px 60px rgb(8 70 100 / 40%);
+  color: var(--petroleo);
+  text-align: center;
+}
+
+.gift-modal::backdrop {
+  background: rgb(11 111 143 / 55%);
+  backdrop-filter: blur(4px);
+}
+
+.gift-modal[open] {
+  animation: modal-in 420ms cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.94); }
+}
+
+.gift-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffe1ee;
+  color: var(--fucsia);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.gift-modal__title {
+  margin: 0;
+  color: var(--fucsia);
+  font-family: "Great Vibes", cursive;
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.gift-modal__text {
+  margin: 6px 0 20px;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.gift-modal__data {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  text-align: left;
+}
+
+.gift-modal__data div {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #e8f8fb;
+}
+
+.gift-modal__data dt {
+  color: var(--agua-oscura);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gift-modal__data dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.copy-btn {
+  flex: none;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--agua);
+  color: #fff;
+  font: 700 0.72rem/1 "Montserrat", sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.copy-btn.is-copied {
+  background: var(--fucsia);
+}
+
+/* ---------- Ventana de la playlist ---------- */
+
+.music-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  counter-reset: paso;
+  list-style: none;
+  text-align: left;
+}
+
+.music-steps li {
+  position: relative;
+  padding: 11px 12px 11px 48px;
+  border-radius: 14px;
+  background: #e8f8fb;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  counter-increment: paso;
+}
+
+.music-steps li::before {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fucsia);
+  color: #fff;
+  content: counter(paso);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.music-steps b {
+  color: var(--agua-oscura);
+}
+
+.music-modal__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 999px;
+  background: #1db954;
+  box-shadow: 0 8px 20px rgb(29 185 84 / 35%);
+  color: #fff;
+  font: 700 0.95rem/1 "Montserrat", sans-serif;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.music-modal__open svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  stroke: #1db954;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.music-modal__open svg circle {
+  stroke: none;
+}
+
+.music-modal__open:active {
+  transform: scale(0.97);
+}
+
+.music-modal__help {
+  margin: 16px 0 0;
+  color: #4d6a72;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.copy-btn--link {
+  margin-top: 8px;
+}
+
+/* ---------- Movimiento reducido ---------- */
+
+/* Fuera de pantalla las animaciones se pausan (no se ocultan: solo ahorran batería). */
+.panel:not(.is-in) .fx-wrap *,
+.panel:not(.is-in) .fx,
+.panel:not(.is-in) .fx-wrap::before,
+.panel:not(.is-in) .fx-wrap::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  .fx-wrap,
+  .fx,
+  .hotspot::before,
+  .bubble {
+    display: none;
+  }
+}

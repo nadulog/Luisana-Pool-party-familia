@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#1aa6c9" />
+    <meta
+      name="description"
+      content="¡Se viene un día de pile! 💦 Te espero para compartir este día juntos."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Pool Party · Luli" />
+    <meta property="og:title" content="Pool Party · Luli" />
+    <meta
+      property="og:description"
+      content="¡Se viene un día de pile! 💦 Te espero para compartir este día juntos."
+    />
+    <link rel="canonical" href="https://bloomdate-luli15-familia.netlify.app/" />
+    <meta property="og:url" content="https://bloomdate-luli15-familia.netlify.app/" />
+    <meta property="og:image" content="https://bloomdate-luli15-familia.netlify.app/assets/whatsapp-luli.jpg?v=1" />
+    <meta property="og:image:secure_url" content="https://bloomdate-luli15-familia.netlify.app/assets/whatsapp-luli.jpg?v=1" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Luli, 24.01.2027, en letras blancas sobre un mantel turquesa con flores de hibisco" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pool Party · Luli" />
+    <meta name="twitter:description" content="¡Se viene un día de pile! 💦 Te espero para compartir este día juntos." />
+    <meta name="twitter:image" content="https://bloomdate-luli15-familia.netlify.app/assets/whatsapp-luli.jpg?v=1" />
+    <title>Pool Party · Luli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    />
+    <link rel="preload" as="image" href="assets/intro-tela.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/portada.jpg" />
+    <link rel="stylesheet" href="styles.css?v=fam-1" />
+  </head>
+  <body class="intro-is-open">
+    <!-- Intro simple: tela turquesa de fondo, el nombre y un botón de play. Al tocarlo
+         entra la música, sale una onda desde el botón y se funde hacia la portada. -->
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a la invitación de Luli">
+      <div class="intro__bg" aria-hidden="true"></div>
+      <div class="intro__shimmer fx-water" aria-hidden="true"></div>
+      <div class="intro__content">
+        <p class="intro__name">Luli</p>
+        <button id="introEnter" class="intro__play" type="button" aria-label="Entrar a la invitación">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" /></svg>
+        </button>
+        <p class="intro__hint">Tocá para entrar</p>
+      </div>
+    </div>
+
+    <main id="invitationMain" class="invitation" tabindex="-1" aria-label="Invitación a la Pool Party de Luli">
+      <section class="panel panel--cover" aria-labelledby="cover-title" style="--bg: url('assets/portada.jpg')">
+        <div class="panel__stage">
+          <h1 id="cover-title" class="sr-only">Pool Party de Luli, 24 de enero de 2027</h1>
+          <img src="assets/portada.jpg" alt="Luli, 24.01.2027. Mantel turquesa con flores de hibisco y abanicos de papel fucsia" width="941" height="1672" fetchpriority="high" />
+          <div class="fx-wrap fx-water" aria-hidden="true"></div>
+          <div class="fx-wrap fx-glints" aria-hidden="true">
+            <i style="--x: 22%; --y: 22%; --d: 0s"></i><i style="--x: 70%; --y: 32%; --d: 1.3s"></i>
+            <i style="--x: 40%; --y: 64%; --d: 0.7s"></i><i style="--x: 78%; --y: 58%; --d: 2.1s"></i>
+            <i style="--x: 15%; --y: 78%; --d: 1.7s"></i><i style="--x: 55%; --y: 86%; --d: 2.6s"></i>
+          </div>
+          <div class="scroll-hint" aria-hidden="true"><span></span>DESLIZÁ</div>
+        </div>
+      </section>
+
+      <section class="panel panel--guests" aria-labelledby="guests-title" style="--bg: url('assets/invitados.jpg')">
+        <div class="panel__stage">
+          <h2 id="guests-title" class="sr-only">Esta invitación es para</h2>
+          <img
+            id="imagen-invitados"
+            src="assets/invitados.jpg"
+            alt="Esta invitación es para vos. Hemos reservado lugares para vos"
+            width="941"
+            height="1672"
+            loading="lazy"
+          />
+          <div class="fx-wrap fx-water" aria-hidden="true"></div>
+          <p id="nombres-invitados" class="guest-name"></p>
+          <p id="cantidad-lugares" class="guest-places"></p>
+        </div>
+      </section>
+
+      <section class="panel panel--countdown" aria-labelledby="countdown-title" style="--bg: url('assets/cuenta-regresiva.jpg?v=2')">
+        <div class="panel__stage">
+          <h2 id="countdown-title" class="sr-only">Cada vez falta menos</h2>
+          <img src="assets/cuenta-regresiva.jpg?v=2" alt="Cada vez falta menos. Cuenta regresiva en días, horas, minutos y segundos" width="941" height="1672" loading="lazy" />
+          <div class="fx-wrap fx-water fx-water--top" aria-hidden="true"></div>
+          <div class="countdown" role="timer" aria-live="off" aria-label="Tiempo restante para la Pool Party">
+            <div class="countdown__unit" style="--cx: 13.3%"><span id="days" class="countdown__value">00</span><span class="sr-only">días</span></div>
+            <div class="countdown__unit" style="--cx: 34.4%"><span id="hours" class="countdown__value">00</span><span class="sr-only">horas</span></div>
+            <div class="countdown__unit" style="--cx: 58.8%"><span id="minutes" class="countdown__value">00</span><span class="sr-only">minutos</span></div>
+            <div class="countdown__unit" style="--cx: 84.7%"><span id="seconds" class="countdown__value">00</span><span class="sr-only">segundos</span></div>
+          </div>
+          <!-- Hielo que tintinea en el vaso de limonada. -->
+          <div class="fx-wrap fx-fizz" aria-hidden="true">
+            <i style="--x: 78.5%; --d: 0s"></i><i style="--x: 81%; --d: 0.9s"></i><i style="--x: 84%; --d: 1.6s"></i>
+            <i style="--x: 87%; --d: 0.4s"></i><i style="--x: 80%; --d: 2.2s"></i><i style="--x: 85.5%; --d: 2.8s"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--date" aria-labelledby="date-title" style="--bg: url('assets/fecha-hora.jpg')">
+        <div class="panel__stage">
+          <h2 id="date-title" class="sr-only">Agendá la fecha</h2>
+          <img src="assets/fecha-hora.jpg" alt="Agendá la fecha. 24 de enero de 2027, de 13 a 20 hs." width="941" height="1672" loading="lazy" />
+          <div class="fx-wrap fx-water fx-water--bottom" aria-hidden="true"></div>
+          <div class="fx-wrap fx-glints" aria-hidden="true">
+            <i style="--x: 30%; --y: 43%; --d: 0.2s"></i><i style="--x: 66%; --y: 49%; --d: 1.4s"></i>
+            <i style="--x: 48%; --y: 58%; --d: 2.4s"></i><i style="--x: 22%; --y: 88%; --d: 0.9s"></i>
+            <i style="--x: 80%; --y: 92%; --d: 1.9s"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel--map" aria-labelledby="map-title" style="--bg: url('assets/como-llegar.jpg')">
+        <div class="panel__stage">
+          <h2 id="map-title" class="sr-only">Cómo llegar</h2>
+          <img src="assets/como-llegar.jpg" alt="Cómo llegar. Quinta Udaondo, Gdor. Guillermo Udaondo 3644, Parque Leloir" width="941" height="1672" loading="lazy" />
+          <span class="fx fx-pin" aria-hidden="true"><i></i><i></i></span>
+          <a
+            class="hotspot hotspot--map"
+            href="https://www.google.com/maps/search/?api=1&query=Quinta%20Udaondo%2C%20Gdor.%20Guillermo%20Udaondo%203644%2C%20Parque%20Leloir"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="sr-only">Ver ubicación en Google Maps</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel panel--bloomkeep" aria-labelledby="bloomkeep-title" style="--bg: url('assets/bloomkeep.jpg')">
+        <div class="panel__stage">
+          <h2 id="bloomkeep-title" class="sr-only">BloomKeep, un día para recordar</h2>
+          <img src="assets/bloomkeep.jpg" alt="BloomKeep. Un día para recordar. Compartí tus fotos y revivamos juntos cada momento" width="941" height="1672" loading="lazy" />
+          <!-- El flash de la cámara instantánea dispara cada tanto. -->
+          <span class="fx fx-flash" aria-hidden="true"></span>
+          <a class="hotspot hotspot--bloomkeep" href="https://app.bloomkeep.site/pool-party-luisana" target="_blank" rel="noreferrer">
+            <span class="sr-only">Subir fotos en BloomKeep</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel panel--music" aria-labelledby="music-title" style="--bg: url('assets/musica.jpg')">
+        <div class="panel__stage">
+          <h2 id="music-title" class="sr-only">Música</h2>
+          <img src="assets/musica.jpg" alt="Música. Ayudame a armar la playlist de este gran día" width="941" height="1672" loading="lazy" />
+          <!-- Notas que salen de los auriculares. -->
+          <div class="fx-wrap fx-notes" aria-hidden="true">
+            <i style="--x: 50%; --y: 62%; --d: 0s">♪</i><i style="--x: 84%; --y: 66%; --d: 1.2s">♫</i>
+            <i style="--x: 40%; --y: 58%; --d: 2.4s">♬</i><i style="--x: 76%; --y: 60%; --d: 3.3s">♪</i>
+          </div>
+          <button class="hotspot hotspot--music" type="button" data-modal-open="musicModal" aria-haspopup="dialog">
+            <span class="sr-only">Sumar una canción a la playlist</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel panel--gifts" aria-labelledby="gifts-title" style="--bg: url('assets/regalos.jpg?v=2')">
+        <div class="panel__stage">
+          <h2 id="gifts-title" class="sr-only">Regalos</h2>
+          <img src="assets/regalos.jpg?v=2" alt="Regalos. Tu presencia es mi mejor regalo. Pero si querés hacerme un presente, acá te dejo mis datos" width="941" height="1672" loading="lazy" />
+          <div class="fx-wrap fx-glints fx-glints--pink" aria-hidden="true">
+            <i style="--x: 73%; --y: 52%; --d: 0s"></i><i style="--x: 92%; --y: 49%; --d: 1.1s"></i>
+            <i style="--x: 83%; --y: 66%; --d: 2s"></i>
+          </div>
+          <button class="hotspot hotspot--gifts" type="button" data-modal-open="giftsModal" aria-haspopup="dialog">
+            <span class="sr-only">Ver mis datos</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel panel--confirmation" aria-labelledby="confirmation-title" style="--bg: url('assets/confirmacion.jpg?v=2')">
+        <div class="panel__stage">
+          <h2 id="confirmation-title" class="sr-only">¿Venís? Confirmá tu asistencia</h2>
+          <img src="assets/confirmacion.jpg?v=2" alt="¿Venís? Me encantaría compartir este día con vos. Confirmá tu asistencia" width="941" height="1672" loading="lazy" />
+          <div class="fx-wrap fx-water" aria-hidden="true"></div>
+          <a id="boton-confirmar" class="hotspot hotspot--confirmation" aria-disabled="true">
+            <span class="sr-only">Confirmar asistencia</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="panel panel--footer" aria-label="BloomDate y redes sociales">
+        <img src="assets/footer.jpg" alt="Hecho con amor por Bloomdate. WhatsApp, Instagram y sitio web" width="2172" height="724" loading="lazy" />
+        <a class="footer-link footer-link--whatsapp" href="https://wa.me/541140436324" target="_blank" rel="noreferrer" aria-label="Contactar a BloomDate por WhatsApp"></a>
+        <a class="footer-link footer-link--instagram" href="https://www.instagram.com/bloomdate.invitaciones/" target="_blank" rel="noreferrer" aria-label="Ver BloomDate Invitaciones en Instagram"></a>
+        <a class="footer-link footer-link--website" href="https://bloomdate-site.netlify.app/" target="_blank" rel="noreferrer" aria-label="Visitar el sitio web de BloomDate"></a>
+      </footer>
+    </main>
+
+    <!-- Playlist colaborativa. El link lleva el parámetro pt= (invitación de colaborador
+         de Spotify): sin él los invitados pueden escuchar pero NO agregar canciones. -->
+    <dialog class="gift-modal music-modal" id="musicModal" aria-labelledby="music-modal-title">
+      <button class="gift-modal__close" type="button" data-close aria-label="Cerrar">✕</button>
+      <p class="gift-modal__title" id="music-modal-title">Sumá tu canción</p>
+      <p class="gift-modal__text">¡Armemos juntos la playlist! 🎶</p>
+      <ol class="music-steps">
+        <li><b>Abrí la playlist</b> con el botón de abajo. Se abre en Spotify (con la cuenta gratis alcanza).</li>
+        <li>Tocá <b>“Unirse”</b> o el ícono de <b>persona con +</b> para sumarte como colaborador.</li>
+        <li>Tocá <b>“Agregar”</b> (o el <b>+</b>), buscá tu tema y listo.</li>
+      </ol>
+      <a
+        class="music-modal__open"
+        id="playlistLink"
+        href="https://open.spotify.com/playlist/4kDmr28B3P9h1ZEfH2pNmP?si=GXEAThTMRUGxg2ES7ZSWlw&amp;pi=2PeV5Ut2RJ2w0&amp;pt=97c8998faa8e902c83abbb92732be493"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M6.5 9.2c3.8-1.1 7.6-.8 11 1M7.2 12.4c3.1-.9 6.3-.6 9.1.9M7.9 15.4c2.5-.6 5-.4 7.2.7" /></svg>
+        ABRIR PLAYLIST
+      </a>
+      <p class="music-modal__help">
+        ¿No te deja agregar? Abrilo desde la app de Spotify con tu sesión iniciada, o copiá el link y pegalo en la app.
+        <button type="button" class="copy-btn copy-btn--link" data-copy-href="playlistLink">Copiar link</button>
+      </p>
+    </dialog>
+
+    <!-- Datos para regalos. -->
+    <dialog class="gift-modal" id="giftsModal" aria-labelledby="gifts-modal-title">
+      <button class="gift-modal__close" type="button" data-close aria-label="Cerrar">✕</button>
+      <p class="gift-modal__title" id="gifts-modal-title">Mis datos</p>
+      <p class="gift-modal__text">¡Gracias por tu regalo! 💗</p>
+      <dl class="gift-modal__data">
+        <div><dt>Alias</dt><dd><span id="giftAlias">luliabad.mp</span><button type="button" class="copy-btn" data-copy="giftAlias">Copiar</button></dd></div>
+        <div><dt>Titular</dt><dd>Luisana Abad</dd></div>
+        <div><dt>Billetera</dt><dd>Mercado Pago</dd></div>
+      </dl>
+    </dialog>
+
+    <button id="audioToggle" class="audio-toggle" type="button" aria-label="Reproducir música" aria-pressed="false" hidden>
+      <span class="audio-toggle__note" aria-hidden="true">♫</span>
+    </button>
+    <audio id="invitationAudio" src="assets/musica.m4a?v=1" loop preload="auto"></audio>
+
+    <script src="script.js?v=fam-1"></script>
+    <script src="assets/invitation-personalization.js?v=fam-1"></script>
+  </body>
+</html>

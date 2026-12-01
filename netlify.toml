@@ -1,0 +1,15 @@
+# Sitio estático: se publica la raíz del repo tal cual, sin build.
+[build]
+  publish = "."
+  command = ""
+
+# Que los cambios se vean al recargar (sin quedar guardados viejos en el celular).
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
